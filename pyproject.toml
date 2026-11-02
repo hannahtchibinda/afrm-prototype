@@ -21,6 +21,7 @@ dev = [
     "pip-audit>=2.7",
     "build>=1.2",
 ]
+docs = ["matplotlib>=3.9"]
 
 [project.scripts]
 afrm = "afrm.cli:main"
@@ -58,6 +59,7 @@ ignore = ["PLR2004", "PLR0913", "PLR0917"]
 "tests/*" = ["S101", "S311"]
 "src/afrm/simulation.py" = ["S311"]
 "scripts/*" = ["S603", "S607", "S311"]
+"scripts/make_figures.py" = ["E501"]
 
 [tool.bandit]
 exclude_dirs = ["tests", ".venv"]
