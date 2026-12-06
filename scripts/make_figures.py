@@ -195,7 +195,7 @@ def algorithm_flow() -> None:
         0.65,
         w,
         0.8,
-        "Output status, EFOB, burn ratio, range margin,\ndiscrepancy flag (ratio at least 1.08)",
+        "Output status, EFOB, burn ratio, range margin,\ndiscrepancy flag (ratio at least 1.08, 2 in a row)",
         "io",
         8,
     )
