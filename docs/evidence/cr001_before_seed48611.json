@@ -1,0 +1,111 @@
+{
+ "flights": 10000,
+ "scenarios": {
+  "FUEL_LEAK": {
+   "any_alert": 928,
+   "any_discrepancy": 928,
+   "any_rejected_reading": 0,
+   "dispatch_GO": 931,
+   "first_flag_minutes_total": 107978,
+   "flights": 931,
+   "worst_CAUTION": 282,
+   "worst_EMERGENCY": 67,
+   "worst_MINIMUM_FUEL": 73,
+   "worst_NORMAL": 509
+  },
+  "GAUGE_HIGH": {
+   "any_alert": 34,
+   "any_discrepancy": 34,
+   "any_rejected_reading": 615,
+   "dispatch_GO": 615,
+   "first_flag_minutes_total": 1316,
+   "flights": 615,
+   "worst_CAUTION": 2,
+   "worst_MINIMUM_FUEL": 1,
+   "worst_NORMAL": 612
+  },
+  "GAUGE_LOW": {
+   "any_alert": 421,
+   "any_discrepancy": 421,
+   "any_rejected_reading": 421,
+   "dispatch_GO": 421,
+   "first_flag_minutes_total": 55192,
+   "flights": 421,
+   "worst_CAUTION": 6,
+   "worst_EMERGENCY": 405,
+   "worst_MINIMUM_FUEL": 10
+  },
+  "HEADWIND": {
+   "any_alert": 1046,
+   "any_discrepancy": 317,
+   "any_rejected_reading": 18,
+   "dispatch_GO": 1212,
+   "first_flag_minutes_total": 15787,
+   "flights": 1212,
+   "worst_CAUTION": 494,
+   "worst_EMERGENCY": 355,
+   "worst_MINIMUM_FUEL": 185,
+   "worst_NORMAL": 178
+  },
+  "LOW_FUEL_DISPATCH": {
+   "any_alert": 486,
+   "any_discrepancy": 43,
+   "any_rejected_reading": 0,
+   "dispatch_NO_GO": 566,
+   "first_flag_minutes_total": 1580,
+   "flights": 566,
+   "worst_CAUTION": 306,
+   "worst_EMERGENCY": 75,
+   "worst_MINIMUM_FUEL": 105,
+   "worst_NORMAL": 80
+  },
+  "MARGINAL_DISPATCH": {
+   "any_alert": 112,
+   "any_discrepancy": 55,
+   "any_rejected_reading": 2,
+   "dispatch_MARGINAL": 618,
+   "first_flag_minutes_total": 2122,
+   "flights": 618,
+   "worst_CAUTION": 80,
+   "worst_EMERGENCY": 4,
+   "worst_MINIMUM_FUEL": 6,
+   "worst_NORMAL": 528
+  },
+  "NOMINAL": {
+   "any_alert": 434,
+   "any_discrepancy": 431,
+   "any_rejected_reading": 2,
+   "dispatch_GO": 4615,
+   "first_flag_minutes_total": 16500,
+   "flights": 4615,
+   "worst_CAUTION": 28,
+   "worst_MINIMUM_FUEL": 1,
+   "worst_NORMAL": 4586
+  },
+  "OVERWEIGHT": {
+   "any_alert": 290,
+   "any_discrepancy": 65,
+   "any_rejected_reading": 5,
+   "dispatch_NO_GO": 400,
+   "first_flag_minutes_total": 3407,
+   "flights": 400,
+   "worst_CAUTION": 167,
+   "worst_EMERGENCY": 64,
+   "worst_MINIMUM_FUEL": 51,
+   "worst_NORMAL": 118
+  },
+  "SEVERE_LEAK": {
+   "any_alert": 622,
+   "any_discrepancy": 622,
+   "any_rejected_reading": 0,
+   "dispatch_GO": 622,
+   "first_flag_minutes_total": 66373,
+   "flights": 622,
+   "worst_CAUTION": 95,
+   "worst_EMERGENCY": 463,
+   "worst_MINIMUM_FUEL": 59,
+   "worst_NORMAL": 5
+  }
+ },
+ "seed": 48611
+}
