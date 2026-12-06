@@ -1,8 +1,8 @@
 """Measure algorithm behaviour per scenario over a large simulated population.
 
-Usage: python scripts/evaluate_scenarios.py [--seed 60221] [--flights 10000]
-Writes docs/evidence/scenario_evaluation.json. The default seed is held out as it wasn't used by
-the tests, the committed dataset or during debugging, and thresholds were fixed before it was run.
+Usage: python scripts/evaluate_scenarios.py [--seed 60221] [--flights 10000] [--out FILE]
+Writes docs/evidence/scenario_evaluation.json by default. Seed 60221 was held out from the tests,
+the committed dataset and debugging, and thresholds were fixed before it was first run.
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=60221)
     parser.add_argument("--flights", type=int, default=10000)
+    parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
 
     fleet = load_aircraft()
@@ -35,14 +36,16 @@ def main() -> None:
         row["flights"] += 1
         row[f"dispatch_{item.dispatch.status.value}"] += 1
         row[f"worst_{item.worst_status.name}"] += 1
-        row["any_discrepancy"] += any(c.discrepancy for c in item.checkpoints)
+        flagged = [i for i, c in enumerate(item.checkpoints) if c.discrepancy]
+        row["any_discrepancy"] += bool(flagged)
+        if flagged:
+            # Flight time until the first discrepancy flag, to measure detection delay.
+            row["first_flag_minutes_total"] += round(samples[flagged[0]].elapsed_h * 60)
         row["any_rejected_reading"] += any(not c.data_valid for c in item.checkpoints)
-        row["any_alert"] += item.worst_status is not FuelStatus.NORMAL or any(
-            c.discrepancy for c in item.checkpoints
-        )
+        row["any_alert"] += item.worst_status is not FuelStatus.NORMAL or bool(flagged)
     result = {"seed": args.seed, "flights": args.flights, "scenarios": rows}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", "utf-8", newline="\n")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", "utf-8", newline="\n")
     for name, row in sorted(rows.items()):
         print(name, dict(sorted(row.items())))
 
