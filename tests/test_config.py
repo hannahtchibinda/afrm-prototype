@@ -27,6 +27,7 @@ def test_criteria_can_change_without_code(tmp_path: Path) -> None:
         ("contingency_fraction = 0.05", "contingency_fraction = -0.05"),
         ("final_reserve_min = 30.0", "final_reserve_min = 0.0"),
         ("discrepancy_ratio = 1.08", "discrepancy_ratio = 0.9"),
+        ("discrepancy_persistence = 2", "discrepancy_persistence = 0"),
         ("burn_min_segments = 2", "burn_min_segments = 9"),
         ("marginal_fraction = 0.02", "unknown_key = 0.02"),
     ],
