@@ -73,7 +73,7 @@ each requirement to its tests. CI repeats the checks on every push and weekly.
 ## Known limits
 
 - A falsely low gauge reading cannot be told apart from a leak, and usually raises a false alarm.
-- The burn discrepancy flag also fires on about 9 % of healthy simulated flights.
+- The burn discrepancy flag fires on about 2% of healthy simulated flights (9% before CR-001), and flags mild leaks about 30 minutes later.
 - Dispatch scenarios are built using the same planner that assesses them, so their 100 % results show
   consistency, not accuracy.
 - Aircraft figures are generic round numbers and nothing has been checked against real flight data.
