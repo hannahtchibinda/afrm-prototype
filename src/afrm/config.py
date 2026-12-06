@@ -72,6 +72,7 @@ def _check_ranges(criteria: Criteria) -> None:
             inflight.burn_window_segments >= inflight.burn_min_segments,
             "burn_window_segments must be at least burn_min_segments",
         ),
+        (inflight.discrepancy_persistence >= 1, "discrepancy_persistence must be at least 1"),
         (inflight.discrepancy_ratio > 1, "discrepancy_ratio must exceed 1"),
         (inflight.noise_band_fraction >= 0, "noise_band_fraction must not be negative"),
         (inflight.fob_high_tolerance_fraction >= 0, "fob_high_tolerance must not be negative"),

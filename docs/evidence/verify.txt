@@ -23,8 +23,8 @@ Success: no issues found in 11 source files
 No known vulnerabilities found
 
 === Tests + coverage (dev mode): PASS ===
-........................................................................ [ 79%]
-...................                                                      [100%]
+........................................................................ [ 75%]
+.......................                                                  [100%]
 =============================== tests coverage ================================
 ______________ coverage: platform win32, python 3.14.10-final-0 _______________
 
@@ -35,19 +35,19 @@ src\afrm\cli.py              93      1     16      4    95%   82->84, 87->90, 93
 src\afrm\config.py           43      0     10      0   100%
 src\afrm\dataio.py           82      2     14      1    97%   45, 119
 src\afrm\errors.py            3      0      0      0   100%
-src\afrm\models.py          129      1     10      1    99%   48
-src\afrm\monitoring.py       83      0     22      0   100%
+src\afrm\models.py          130      1     10      1    99%   48
+src\afrm\monitoring.py       87      0     24      0   100%
 src\afrm\performance.py      24      0      6      0   100%
 src\afrm\pipeline.py         22      0      8      0   100%
 src\afrm\planning.py         49      0     10      0   100%
 src\afrm\simulation.py      106      0     24      1    99%   174->exit
 ---------------------------------------------------------------------
-TOTAL                       635      4    120      7    99%
-Required test coverage of 90.0% reached. Total coverage: 98.54%
-91 passed in 1.79s
+TOTAL                       640      4    122      7    99%
+Required test coverage of 90.0% reached. Total coverage: 98.56%
+95 passed in 1.32s
 
 === Wheel build: PASS ===
-Successfully built afrm-0.1.0-py3-none-any.whl
+Successfully built afrm-1.1.0-py3-none-any.whl
 * Creating isolated environment: venv+pip...
 * Installing packages in isolated environment:
   - hatchling==1.27.0

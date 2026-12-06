@@ -65,6 +65,7 @@ class FlightMonitor:
             maxlen=criteria.burn_window_segments + 1
         )
         self._consecutive_invalid = 0
+        self._consecutive_high_burn = 0
         self._last_status = FuelStatus.NORMAL
 
     def _in_physical_range(self, sample: Checkpoint) -> bool:
@@ -142,6 +143,12 @@ class FlightMonitor:
         self._history.append((sample.distance_flown_nm, sample.fob_kg, segment_model))
 
         ratio = self._burn_ratio()
+        # CR-001: one high ratio is often a transient, so the flag needs several in a row.
+        # Rejected readings neither count towards the run nor reset it.
+        if ratio >= self._criteria.discrepancy_ratio:
+            self._consecutive_high_burn += 1
+        else:
+            self._consecutive_high_burn = 0
         remaining_nm = max(self._flight.distance_nm - sample.distance_flown_nm, 0.0)
         weight_kg = self._zero_fuel_kg + sample.fob_kg
         extra_air = self._climb_extra_nm(sample.distance_flown_nm, self._flight.distance_nm)
@@ -170,7 +177,7 @@ class FlightMonitor:
             burn_ratio=ratio,
             range_to_final_reserve_nm=range_nm,
             range_margin_nm=range_nm - remaining_nm,
-            discrepancy=ratio >= self._criteria.discrepancy_ratio,
+            discrepancy=self._consecutive_high_burn >= self._criteria.discrepancy_persistence,
         )
 
     def _invalid(self, sample: Checkpoint) -> CheckpointAssessment:

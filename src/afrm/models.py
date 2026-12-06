@@ -59,8 +59,8 @@ class FlightPlan:
     alternate_distance_nm: float
     payload_kg: float
     planned_fob_kg: float
-    forecast_wind_kt: float  # Positive is a tailwind.
-    scenario: str = "UNSPECIFIED"  # For testing and analysis; never read by the algorithm.
+    forecast_wind_kt: float  # Positive means tailwind, negative means headwind.
+    scenario: str = "UNSPECIFIED"  # For my testing and analysis; never read by the algorithm.
 
     def __post_init__(self) -> None:
         _require_positive(
@@ -105,6 +105,7 @@ class InFlightCriteria:
     burn_window_segments: int
     burn_min_segments: int
     discrepancy_ratio: float
+    discrepancy_persistence: int
     noise_band_fraction: float
     fob_high_tolerance_fraction: float
     invalid_escalation_count: int

@@ -74,10 +74,18 @@ def test_dispatch_scenarios_are_caught(outcomes: dict[str, list[FlightAssessment
 
 
 def test_leaks_are_detected(outcomes: dict[str, list[FlightAssessment]]) -> None:
-    for name in ("FUEL_LEAK", "SEVERE_LEAK"):
+    # CR-001 accepted trade-off: needing two high readings in a row misses a few mild leaks.
+    for name, minimum in (("FUEL_LEAK", 0.90), ("SEVERE_LEAK", 0.95)):
         items = outcomes[name]
         flagged = [i for i in items if any(c.discrepancy for c in i.checkpoints)]
-        assert share(items, flagged) > 0.95
+        assert share(items, flagged) > minimum
+
+
+def test_healthy_flights_are_rarely_flagged(outcomes: dict[str, list[FlightAssessment]]) -> None:
+    """CR-001: false discrepancy flags on healthy flights must stay below 3%."""
+    items = outcomes["NOMINAL"]
+    flagged = [i for i in items if any(c.discrepancy for c in i.checkpoints)]
+    assert share(items, flagged) < 0.03
 
 
 def test_high_gauge_fault_is_rejected(outcomes: dict[str, list[FlightAssessment]]) -> None:

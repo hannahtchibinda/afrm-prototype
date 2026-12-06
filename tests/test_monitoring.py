@@ -160,3 +160,27 @@ def test_bad_data_never_lowers_status() -> None:
     assert m.update(Checkpoint("T001", 0, 0.0, 0.0, 1500.0, 0.0)).status is FuelStatus.EMERGENCY
     held = m.update(Checkpoint("T001", 1, 0.2, 100.0, math.nan, 0.0))
     assert held.status is FuelStatus.EMERGENCY
+
+
+def first_flag(samples: list[Checkpoint], persistence: int) -> int | None:
+    """Index of the first discrepancy flag, with the given persistence setting."""
+    criteria = replace(CRITERIA.inflight, discrepancy_persistence=persistence)
+    m = FlightMonitor(GNB, FLIGHT, REAL_PLAN, criteria)
+    results = [m.update(s) for s in samples]
+    return next((i for i, r in enumerate(results) if r.discrepancy), None)
+
+
+def test_one_high_burn_reading_does_not_raise_the_flag() -> None:
+    """CR-001: a single dip in the gauge reading no longer raises a discrepancy."""
+    samples = flown()
+    samples[4] = replace(samples[4], fob_kg=samples[4].fob_kg - 300.0)
+    assert first_flag(samples, persistence=1) == 4
+    assert first_flag(samples, persistence=2) is None
+
+
+def test_sustained_high_burn_is_flagged_one_reading_later() -> None:
+    """CR-001: a real leak is still flagged, one reading later than before."""
+    samples = flown(extra_per_segment=350.0)
+    before = first_flag(samples, persistence=1)
+    assert before is not None
+    assert first_flag(samples, persistence=2) == before + 1
