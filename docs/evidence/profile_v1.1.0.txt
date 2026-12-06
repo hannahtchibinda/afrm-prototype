@@ -1,0 +1,25 @@
+Sun Dec  6 22:18:54 2026    results/profile.prof
+
+         6587911 function calls (6586820 primitive calls) in 2.348 seconds
+
+   Ordered by: cumulative time
+   List reduced from 998 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     73/1    0.006    0.000    2.529    2.529 {built-in method builtins.exec}
+        1    0.000    0.000    2.529    2.529 <frozen runpy>:206(run_module)
+        1    0.000    0.000    2.527    2.527 <frozen runpy>:65(_run_code)
+        1    0.000    0.000    2.527    2.527 cli.py:1(<module>)
+        1    0.002    0.002    2.481    2.481 cli.py:123(main)
+        1    0.021    0.021    2.470    2.470 cli.py:72(_assess)
+    10001    0.017    0.000    2.329    0.000 pipeline.py:27(assess_all)
+    10000    0.039    0.000    2.297    0.000 pipeline.py:13(assess_flight)
+   106578    0.079    0.000    2.045    0.000 pipeline.py:24(<genexpr>)
+    96578    0.288    0.000    1.465    0.000 monitoring.py:136(update)
+    96579    0.056    0.000    0.492    0.000 dataio.py:111(<genexpr>)
+    96578    0.064    0.000    0.459    0.000 monitoring.py:80(_is_valid)
+   170770    0.078    0.000    0.359    0.000 monitoring.py:95(_segment_model)
+   264962    0.146    0.000    0.298    0.000 monitoring.py:109(_model_fuel)
+    96579    0.141    0.000    0.251    0.000 csv.py:173(__next__)
+
+

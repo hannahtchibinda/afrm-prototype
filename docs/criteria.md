@@ -36,7 +36,7 @@ Based on the estimated fuel on arrival at the destination (EFOB).
 
 - **Burn ratio:** observed / modelled burn over the last 3 segments. It only applies when the excess is
   above gauge noise (0.5 % of capacity), and burning less than the model earns no credit.
-- - **Discrepancy:** burn ratio of 1.08 or more in 2 valid readings in a row (CR-001).
+- **Discrepancy:** burn ratio of 1.08 or more in 2 valid readings in a row (CR-001).
 - **Bad readings:** non-finite, physically impossible, or more than 2 % of capacity above prediction.
   The reading is excluded and the last status held. Two in a row force at least CAUTION.
 - **Low readings are believed**, because a fall may be a genuine leak.

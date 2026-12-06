@@ -7,49 +7,49 @@
  "streaming_peak_mib_10000": 11.802441596984863,
  "runtime_modes_10000": {
   "default": {
-   "wall_s_median": 0.6439094999805093,
+   "wall_s_median": 0.6625149000901729,
    "cpu_s_median": 0.65625,
-   "cpu_s_stdev": 0.01307281291459493
+   "cpu_s_stdev": 0.02209708691207961
   },
   "dev_mode (-X dev)": {
-   "wall_s_median": 0.7219012998975813,
-   "cpu_s_median": 0.703125,
+   "wall_s_median": 0.6812919999938458,
+   "cpu_s_median": 0.6875,
    "cpu_s_stdev": 0.01307281291459493
   },
   "optimised (-O)": {
-   "wall_s_median": 0.6302680997177958,
-   "cpu_s_median": 0.625,
-   "cpu_s_stdev": 0.011048543456039806
+   "wall_s_median": 0.6467595000285655,
+   "cpu_s_median": 0.640625,
+   "cpu_s_stdev": 0.013975424859373685
   }
  },
  "scaling": {
   "1000": {
-   "wall_s_median": 0.06737730000168085,
-   "cpu_s_median": 0.078125,
-   "cpu_s_stdev": 0.00855816496101822,
+   "wall_s_median": 0.06939840002451092,
+   "cpu_s_median": 0.0625,
+   "cpu_s_stdev": 0.013975424859373685,
    "peak_mib": 1.2956838607788086,
    "telemetry_mib": 0.35134220123291016,
-   "us_per_flight": 78.125
+   "us_per_flight": 62.5
   },
   "10000": {
-   "wall_s_median": 0.6439094999805093,
+   "wall_s_median": 0.6625149000901729,
    "cpu_s_median": 0.65625,
-   "cpu_s_stdev": 0.01307281291459493,
+   "cpu_s_stdev": 0.02209708691207961,
    "peak_mib": 11.802441596984863,
    "telemetry_mib": 3.4585371017456055,
    "us_per_flight": 65.625
   },
   "50000": {
-   "wall_s_median": 3.123013500124216,
-   "cpu_s_median": 3.015625,
-   "cpu_s_stdev": 0.06592194721790308,
+   "wall_s_median": 3.2264287000289187,
+   "cpu_s_median": 3.21875,
+   "cpu_s_stdev": 0.054575778739290565,
    "peak_mib": 58.5205602645874,
    "telemetry_mib": 17.36911678314209,
-   "us_per_flight": 60.3125
+   "us_per_flight": 64.375
   }
  },
  "bytes_per_record": {
-  "checkpoint_with_slots": 215.90616,
+  "checkpoint_with_slots": 215.9184,
   "without_slots": 255.89672
  }
 }
